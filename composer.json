@@ -32,6 +32,7 @@
         "league/flysystem-bundle": "^3.3",
         "nelmio/alice": "^3.10",
         "nyholm/psr7": "^1.8",
+        "phpspec/phpspec": "^7.5",
         "phpunit/phpunit": "^9.5",
         "polishsymfonycommunity/symfony-mocker-container": "^1.0",
         "robertfausk/behat-panther-extension": "^1.1",
