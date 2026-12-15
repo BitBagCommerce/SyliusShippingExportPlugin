@@ -66,7 +66,12 @@ jobs:
 
             -
                 name: Install certificates
-                run: symfony server:ca:install
+                # The runner has no Chrome security database until Chrome is first run: create it, for the local CA.
+                run: |
+                    command -v certutil || sudo apt-get install -y libnss3-tools
+                    mkdir -p "$HOME/.pki/nssdb"
+                    certutil -d "sql:$HOME/.pki/nssdb" -N --empty-password
+                    symfony server:ca:install
 
             -
                 name: Run Chrome Headless
